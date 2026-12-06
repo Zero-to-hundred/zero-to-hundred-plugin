@@ -33,7 +33,7 @@
       },
       "review": {
         "commerce": true,
-        "commerce_description": "Zero to Hundred is a software marketplace. This plugin searches public listings and prepares seller drafts. Listing links open the website. It cannot purchase software, initiate checkout, move funds, or publish a listing. Confirm software marketplace eligibility with OpenAI before submission.",
+        "commerce_description": "Zero to Hundred is a software marketplace. This plugin searches public listings and prepares seller drafts. Listing links open the website. It cannot purchase software, initiate checkout, move funds, or publish a listing.",
         "test_cases": {
           "positive": [
             {
