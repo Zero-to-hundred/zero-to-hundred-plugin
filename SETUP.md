@@ -16,7 +16,7 @@ Public search, comparison and display need no account. Owned listing reads requi
 | Read or prepare your own drafts in a local client | Published npm stdio CLI | Node.js 20 or later; your own scoped Personal Access Token (PAT). |
 | Use account tools in a remote client | Hosted HTTP MCP | A scoped PAT supported securely by that client, or a pre-registered OAuth client with the exact redirect URI and an MCP resource-bound grant. |
 
-**Fresh automatic OAuth client registration is not currently available on the hosted endpoint.** A host that requires automatic registration may fail before sign-in. An existing registered client is a separate path; the endpoint URL alone does not supply a client ID. Full authenticated seller journeys are not verified in every host. Public tools and the local PAT option do not depend on automatic registration.
+**Fresh automatic OAuth client registration is not currently available on the hosted endpoint.** A host that requires automatic registration may fail before sign-in. An existing registered client is a separate path; the endpoint URL alone does not supply a client ID. Public tools and the local PAT option do not depend on automatic registration.
 
 ## Public connection in VS Code and Copilot
 
