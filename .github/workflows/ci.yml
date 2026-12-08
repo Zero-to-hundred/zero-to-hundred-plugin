@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  schedule:
+    # Weekly Monday 13:00 UTC check to catch external link or MCP drift
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate manifests, skills, and docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Validate JSON/YAML manifests, metadata, and internal links
+        run: python3 scripts/validate.py --require-yaml
+
+  external-links:
+    name: Check MCP endpoint and external links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Probe MCP endpoint and external links
+        # Advisory on PRs so transient third-party rate limits do not block merges;
+        # strict on main, scheduled runs, and manual dispatches.
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        run: python3 scripts/validate.py --require-yaml --check-external
